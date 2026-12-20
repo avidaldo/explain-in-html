@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>explain-in-html, explained</title>
+<style>
+/* figures.css: colours and SVG classes shared by every figure (figures skill).
+   Paste it whole into the page's style element, or into a CDATA section inside a standalone .svg.
+   Never write a colour inline in a figure, so both themes work.
+   Theme: light, or dark when the viewer's system asks for it (prefers-color-scheme). A page with the
+   explain-in-html theme switch (radio buttons #theme-light, #theme-dark, #theme-auto) overrides that:
+   Light and Dark force a theme, Auto leaves it to the system. Each palette is written twice because a
+   media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
+:root {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  /* Six hues, each with a tint (-t) for box fills. Pick by meaning within the page, then keep it. */
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  /* Status: decided, open, proposal, withdrawn. */
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+    --line: #2e3742; --lane: #232a32;
+    --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+    --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+    --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+  }
+}
+/* The theme switch's choices. The id inside :has() outranks the plain :root above, in any order. */
+:root:has(#theme-light:checked) {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+}
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+  --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+  --line: #2e3742; --lane: #232a32;
+  --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+  --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+  --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+}
+
+/* The figure block: finding as a title, the SVG, the source in the caption. */
+figure { margin: 24px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 10px; }
+figure .ftitle { font-weight: 650; margin: 0 0 10px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+
+/* Text. */
+svg text { font-family: var(--sans); }
+.t { fill: var(--fg); font-size: 13px; }
+.ts { fill: var(--soft); font-size: 12px; }
+.tm { fill: var(--muted); font-size: 11px; }
+.tb { fill: var(--fg); font-size: 14px; font-weight: 650; }
+.tw { font-weight: 650; }
+.mono { font-family: var(--mono); }
+
+/* Colour in a hue (blue, orange, pink, teal, purple, grey): .c-blue colours text, .blue fills a mark,
+   .blue-t is a tinted box with a border, .l-blue is a line. */
+.c-blue { fill: var(--blue); } .c-orange { fill: var(--orange); } .c-pink { fill: var(--pink); }
+.c-teal { fill: var(--teal); } .c-purple { fill: var(--purple); } .c-grey { fill: var(--grey); }
+.c-ok { fill: var(--ok); } .c-open { fill: var(--open); } .c-prop { fill: var(--prop); } .c-no { fill: var(--no); }
+.blue { fill: var(--blue); } .orange { fill: var(--orange); } .pink { fill: var(--pink); }
+.teal { fill: var(--teal); } .purple { fill: var(--purple); } .grey { fill: var(--grey); }
+.blue-t { fill: var(--blue-t); stroke: var(--blue); stroke-width: 1.2; }
+.orange-t { fill: var(--orange-t); stroke: var(--orange); stroke-width: 1.2; }
+.pink-t { fill: var(--pink-t); stroke: var(--pink); stroke-width: 1.2; }
+.teal-t { fill: var(--teal-t); stroke: var(--teal); stroke-width: 1.2; }
+.purple-t { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.2; }
+.grey-t { fill: var(--grey-t); stroke: var(--grey); stroke-width: 1; }
+.l-blue { fill: none; stroke: var(--blue); stroke-width: 1.8; } .l-orange { fill: none; stroke: var(--orange); stroke-width: 1.8; }
+.l-pink { fill: none; stroke: var(--pink); stroke-width: 1.8; } .l-teal { fill: none; stroke: var(--teal); stroke-width: 1.8; }
+.l-purple { fill: none; stroke: var(--purple); stroke-width: 1.8; } .l-grey { fill: none; stroke: var(--grey); stroke-width: 1.8; }
+.dashed { stroke-dasharray: 6 4; }
+
+/* Boxes and arrows. */
+.node { fill: var(--surface); stroke: var(--soft); stroke-width: 1.3; }
+.node-new { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.6; }
+.node-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.node-ok { fill: var(--surface); stroke: var(--ok); stroke-width: 1.6; }
+.node-open { fill: var(--surface); stroke: var(--open); stroke-width: 1.6; }
+.node-prop { fill: var(--surface); stroke: var(--prop); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.node-no { fill: var(--surface); stroke: var(--no); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.card { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.lanebg { fill: var(--lane); }
+.arrow { fill: none; stroke: var(--soft); stroke-width: 1.4; marker-end: url(#ah); }
+.arrow-back { fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-dasharray: 5 3; marker-end: url(#ah); }
+/* Dotted: an event, a notice nobody waits for (a stored value changes, a stream emits). */
+.arrow-event { fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-dasharray: 0.5 4; stroke-linecap: round; marker-end: url(#ah); }
+/* A label that must sit over a line (a sequence lifeline): draw this rect behind the text first. */
+.mask { fill: var(--surface); }
+.ahp { fill: var(--soft); }
+/* Where branches meet again, after a decision: each runs into the dot as a link (a line with no head). */
+.dot { fill: var(--soft); }
+.link { fill: none; stroke: var(--soft); stroke-width: 1.4; }
+/* A frame around alternative paths in a sequence diagram: the border, the corner tab that names it (alt),
+   and the dashed line between two alternatives. */
+.frame { fill: none; stroke: var(--muted); stroke-width: 1; }
+.frame-tab { fill: var(--lane); stroke: var(--muted); stroke-width: 1; }
+.frame-sep { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+
+/* Charts. */
+.grid { stroke: var(--line); stroke-width: 1; }
+.axis { stroke: var(--soft); stroke-width: 1.2; }
+.dash { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.line-data { fill: none; stroke: var(--prop); stroke-width: 2; }
+.pt { fill: var(--prop); }
+.shade-full { fill: var(--teal); } .shade-half { fill: var(--teal); fill-opacity: .5; }
+.shade-light { fill: var(--teal); fill-opacity: .18; stroke: var(--teal); stroke-width: .8; }
+.faded { opacity: .28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 36px 22px 90px; }
+h1 { font-size: 31px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 23px; line-height: 1.3; margin: 56px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 32px 0 6px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: var(--prop); }
+.lead { font-size: 18px; color: var(--soft); }
+.meta { color: var(--muted); font-size: 14px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--lane); padding: 1px 5px; border-radius: 4px; }
+dfn { font-style: normal; font-weight: 650; }
+.box { border-left: 4px solid var(--line); background: var(--surface); padding: 10px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.box.decided { border-color: var(--ok); } .box.open { border-color: var(--open); }
+.box.prop { border-color: var(--prop); } .box.no { border-color: var(--no); } .box.note { border-color: var(--muted); }
+.box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+       padding: 0 8px; border-radius: 99px; border: 1px solid currentColor; margin-right: 6px; line-height: 1.7; }
+.tag.decided { color: var(--ok); } .tag.open { color: var(--open); } .tag.prop { color: var(--prop); } .tag.no { color: var(--no); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 12px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--soft); font-weight: 650; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 24px 0; }
+nav.toc ol { margin: 6px 0; }
+.glossary dt { font-weight: 650; margin-top: 10px; }
+.glossary dd { margin: 2px 0 0 0; color: var(--soft); }
+/* The theme switch, top right: Light (default), Dark, Auto. figures.css reads which one is checked. */
+.theme-switch { position: fixed; top: 12px; right: 12px; z-index: 10; display: flex; gap: 2px; padding: 3px;
+                background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: 12.5px; }
+.theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-switch label { padding: 2px 10px; border-radius: 99px; color: var(--soft); cursor: pointer; user-select: none; }
+.theme-switch input:checked + label { background: var(--fg); color: var(--bg); }
+.theme-switch input:focus-visible + label { outline: 2px solid var(--prop); outline-offset: 1px; }
+/* In a narrow pane there is no margin to float in, so the switch stays at the top and scrolls away. */
+@media (max-width: 1000px) { .theme-switch { position: absolute; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="ahp"/>
+    </marker>
+  </defs>
+</svg>
+<div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+  <input type="radio" name="theme" id="theme-light" checked><label for="theme-light">Light</label>
+  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
+  <input type="radio" name="theme" id="theme-auto"><label for="theme-auto">Auto</label>
+</div>
+<main>
+
+<h1>explain-in-html, explained</h1>
+<p class="lead">How the plugin's two skills turn a request for an explanation into a checked HTML page like this one. Written for someone who has just installed the plugin, or is deciding whether to.</p>
+<p class="meta">As of 2026-12-21. There are no measured numbers here: both figures are schematics of the plugin's own files and steps, and the one worked example uses the render check's default settings.</p>
+
+<div class="box note">
+<p><strong>How to read this page.</strong> Each section starts with its conclusion. A word in <dfn>bold</dfn> is a term, explained where it first appears and in the glossary. Boxes: <span class="tag decided">Decided</span> <span class="tag open">Open</span></p>
+</div>
+
+<nav class="toc">
+<strong>Contents</strong>
+<ul>
+<li><a href="#one-minute">The plugin in one minute</a></li>
+<li><a href="#words">The words you need</a></li>
+<li><a href="#fit">How the parts fit</a></li>
+<li><a href="#steps">From request to page</a></li>
+<li><a href="#writing">What the writing rules ask</a></li>
+<li><a href="#decisions">The decisions behind the design</a></li>
+<li><a href="#variants">All the decisions at a glance</a></li>
+<li><a href="#glossary">Glossary</a></li>
+</ul>
+</nav>
+
+<h2 id="one-minute">The plugin in one minute</h2>
+<ol>
+<li><strong>A request becomes a page.</strong> When you ask for a substantial explanation, Claude writes one local HTML file, top-down, for a reader it names in the first lines.</li>
+<li><strong>Two skills share the work.</strong> The page skill decides what the page says and in which order; the figures skill decides how every figure is drawn and checked.</li>
+<li><strong>Nothing is handed over unseen.</strong> A script renders the page in a browser, and Claude reads the screenshots and fixes what overlaps or misleads before telling you where the file is.</li>
+</ol>
+
+<h2 id="words">The words you need</h2>
+<p>A <dfn>skill</dfn> is a folder with a <code>SKILL.md</code> file of instructions, plus the scripts and files they use. Claude Code keeps only each skill's short description in view until a request matches it, so a skill's rules cost nothing until they are needed.</p>
+<p>A <dfn>plugin</dfn> is a package of skills, and of other pieces such as commands, that Claude Code installs as one unit. This plugin holds the two skills, which must stay side by side because one uses the other's files.</p>
+<p>A <dfn>self-contained page</dfn> carries its styles and figures inside the HTML file. It opens offline, and it travels as a single file, by email or in a commit.</p>
+<p>A figure's <dfn>finding</dfn> is the sentence it proves, written as its title. "The page skill writes the page; the figures skill styles and checks it" is a finding; "Architecture" is only a topic.</p>
+<p>The <dfn>render check</dfn> is a script, <code>render_check.py</code>, that opens the page in a <dfn>headless browser</dfn> (Chrome, Chromium or Edge running without a window, driven by the script) and cuts the screenshot into parts that Claude reads as images.</p>
+
+<h2 id="fit">How the parts fit</h2>
+<p><strong>Conclusion:</strong> the page skill owns the page; the figures skill owns everything about figures, including the styles every page carries and the check every page passes.</p>
+
+<figure>
+<div class="ftitle">The page skill writes the page; the figures skill styles and checks it</div>
+<svg viewBox="0 0 760 410" role="img" aria-label="The plugin holds two skills of three files each. The page skill's SKILL.md loads the figures skill; figures.css is inlined by new_page.py, which writes the page; render_check.py renders it.">
+  <rect class="lanebg" x="10" y="10" width="740" height="286" rx="10"/>
+  <text class="ts tw" x="24" y="30">the plugin</text>
+
+  <rect class="blue-t" x="26" y="40" width="300" height="242" rx="8"/>
+  <text class="tb c-blue" x="40" y="62">explain-in-html skill</text>
+  <text class="tm" x="40" y="78">writes the page</text>
+  <rect class="node" x="40" y="92" width="272" height="50" rx="6"/>
+  <text class="t mono" x="54" y="113">SKILL.md</text>
+  <text class="tm" x="54" y="130">what the page says, and in which order</text>
+  <rect class="node" x="40" y="154" width="272" height="50" rx="6"/>
+  <text class="t mono" x="54" y="175">template.html</text>
+  <text class="tm" x="54" y="192">the skeleton of every page</text>
+  <rect class="node" x="40" y="216" width="272" height="50" rx="6"/>
+  <text class="t mono" x="54" y="237">new_page.py</text>
+  <text class="tm" x="54" y="254">copies the template into a new page</text>
+
+  <rect class="teal-t" x="434" y="40" width="300" height="242" rx="8"/>
+  <text class="tb c-teal" x="448" y="62">figures skill</text>
+  <text class="tm" x="448" y="78">draws and checks the figures</text>
+  <rect class="node" x="448" y="92" width="272" height="50" rx="6"/>
+  <text class="t mono" x="462" y="113">SKILL.md</text>
+  <text class="tm" x="462" y="130">which figure fits, and how to draw it</text>
+  <rect class="node" x="448" y="154" width="272" height="50" rx="6"/>
+  <text class="t mono" x="462" y="175">figures.css</text>
+  <text class="tm" x="462" y="192">colours and shapes, light and dark</text>
+  <rect class="node" x="448" y="216" width="272" height="50" rx="6"/>
+  <text class="t mono" x="462" y="237">render_check.py</text>
+  <text class="tm" x="462" y="254">renders the page, cuts it into parts</text>
+
+  <path class="arrow" d="M312,117 H446"/>
+  <text class="tm" x="358" y="110">loads</text>
+  <path class="arrow" d="M448,179 H380 V241 H314"/>
+  <text class="tm" x="386" y="172">inlined</text>
+
+  <rect class="node-new" x="280" y="340" width="200" height="56" rx="8"/>
+  <text class="t mono" x="380" y="364" text-anchor="middle">topic_explained.html</text>
+  <text class="tm c-purple" x="380" y="382" text-anchor="middle">one self-contained file</text>
+  <path class="arrow" d="M176,266 V368 H278"/>
+  <text class="tm" x="184" y="326">writes</text>
+  <path class="arrow" d="M584,266 V368 H482"/>
+  <text class="tm" x="592" y="326">renders and screenshots</text>
+</svg>
+<figcaption>Each file is drawn inside the skill it belongs to, and both skills inside the plugin's grey boundary; each arrow says what one part does to the next. Schematic, from the plugin's files.</figcaption>
+</figure>
+
+<ol>
+<li><strong>The page skill's <code>SKILL.md</code></strong> sets what a page says and in which order (the sections of this page), how it is written, and when a request deserves a page rather than an answer in chat. Before the first figure, it has Claude load the figures skill.</li>
+<li><strong><code>template.html</code></strong> is the skeleton of every page: the theme switch, the "How to read this page" box, the contents, and a placeholder for each section.</li>
+<li><strong><code>new_page.py</code></strong> copies the template to a new file and puts <code>figures.css</code> inside it, so the page needs no other file to show its figures.</li>
+<li><strong>The figures skill's <code>SKILL.md</code></strong> sets which figure fits which content, the standard notation each one follows (a flowchart for a procedure, a sequence diagram for an exchange), and drawing rules such as right-angle connectors and at most about nine boxes per figure.</li>
+<li><strong><code>figures.css</code></strong> holds every colour and shape a figure may use, in a light and a dark version. A figure uses its classes and never a colour of its own, so it follows the theme switch.</li>
+<li><strong><code>render_check.py</code></strong> is the render check.</li>
+<li><strong>The page</strong> is the only file the plugin writes in your project, named after its topic and saved next to the material it explains.</li>
+</ol>
+
+<h2 id="steps">From request to page</h2>
+<p><strong>Conclusion:</strong> every page goes through the same loop, and leaves it only when Claude has read the whole rendered page and found nothing to fix.</p>
+
+<figure>
+<div class="ftitle">Every page loops through render, read and fix until nothing is left to fix</div>
+<svg viewBox="0 0 760 318" role="img" aria-label="Flowchart: the request, decide the reader, start the page, write and draw; then render, read every part, and decide whether anything needs fixing. Yes leads to fix and back to render; no leads to hand over.">
+  <rect class="node" x="10" y="20" width="160" height="56" rx="8"/>
+  <text class="t" x="90" y="44" text-anchor="middle">The request</text>
+  <text class="tm" x="90" y="61" text-anchor="middle">“explain this plan”</text>
+  <path class="arrow" d="M170,48 H201"/>
+  <rect class="blue-t" x="203" y="20" width="160" height="56" rx="8"/>
+  <text class="t" x="283" y="44" text-anchor="middle">Decide the reader</text>
+  <text class="tm" x="283" y="61" text-anchor="middle">then read the sources</text>
+  <path class="arrow" d="M363,48 H394"/>
+  <rect class="blue-t" x="396" y="20" width="160" height="56" rx="8"/>
+  <text class="t" x="476" y="44" text-anchor="middle">Start the page</text>
+  <text class="tm mono" x="476" y="61" text-anchor="middle">new_page.py</text>
+  <path class="arrow" d="M556,48 H588"/>
+  <rect class="blue-t" x="590" y="20" width="160" height="56" rx="8"/>
+  <text class="t" x="670" y="44" text-anchor="middle">Write and draw</text>
+  <text class="tm" x="670" y="61" text-anchor="middle">sections, then figures</text>
+
+  <path class="arrow" d="M670,76 V106 H90 V134"/>
+
+  <rect class="teal-t" x="10" y="136" width="160" height="56" rx="8"/>
+  <text class="t" x="90" y="160" text-anchor="middle">Render the page</text>
+  <text class="tm mono" x="90" y="177" text-anchor="middle">render_check.py</text>
+  <path class="arrow" d="M170,164 H201"/>
+  <rect class="teal-t" x="203" y="136" width="160" height="56" rx="8"/>
+  <text class="t" x="283" y="160" text-anchor="middle">Read every part</text>
+  <text class="tm" x="283" y="177" text-anchor="middle">as the reader would</text>
+  <path class="arrow" d="M363,164 H399"/>
+  <polygon class="node" points="476,124 551,164 476,204 401,164"/>
+  <text class="ts" x="476" y="168" text-anchor="middle">Anything to fix?</text>
+  <path class="arrow" d="M551,164 H588"/>
+  <text class="tm" x="562" y="156">no</text>
+  <rect class="blue-t" x="590" y="136" width="160" height="56" rx="8"/>
+  <text class="t" x="670" y="160" text-anchor="middle">Hand over</text>
+  <text class="tm" x="670" y="177" text-anchor="middle">path and sections</text>
+
+  <path class="arrow" d="M476,204 V246"/>
+  <text class="tm" x="484" y="230">yes</text>
+  <rect class="node" x="396" y="248" width="160" height="56" rx="8"/>
+  <text class="t" x="476" y="272" text-anchor="middle">Fix</text>
+  <text class="tm" x="476" y="289" text-anchor="middle">labels, lines, words</text>
+  <path class="arrow" d="M396,276 H90 V194"/>
+  <text class="tm" x="200" y="268">render again</text>
+</svg>
+<figcaption>A flowchart: a box per step, a diamond for the decision. Blue steps follow the page skill, teal steps the figures skill. Schematic, from the two <code>SKILL.md</code> files.</figcaption>
+</figure>
+
+<p>Three things count as something to fix: a label that overlaps a line or another label, text clipped at the edge of a box, and a figure that claims something its title denies. The third is the subtle one. A single box drawn across three moments says the thing lasts and keeps state, so it contradicts a title such as "The model remembers nothing".</p>
+<p>A worked example with the script's default settings: the browser window is 960 pixels wide, and the screenshot is cut into parts 1,100 pixels tall. A page about 4,500 pixels tall becomes five images for Claude to read: four full parts and a short last one.</p>
+
+<h2 id="writing">What the writing rules ask</h2>
+<p><strong>Conclusion:</strong> the writing rules serve a reader who cannot ask questions, so conclusions come first and no word is left for the reader to guess.</p>
+<ul>
+<li><strong>Conclusion first</strong>, in the page and in every section, then the reasons.</li>
+<li><strong>Every term explained where it first appears</strong>, in bold and in one sentence, and again in the glossary.</li>
+<li><strong>One name per thing.</strong> Once a page calls a step the <em>render check</em>, it never calls it the <em>preview step</em> as well: two names make the reader wonder whether there are two steps.</li>
+<li><strong>Few <dfn>coined labels</dfn>.</strong> A short name made up for a part or an option, such as "route B", is one more term to learn; a descriptive phrase, such as "the option that caches the results", usually does the same job. When a short name really helps, it is explained like any other term.</li>
+</ul>
+
+<h2 id="decisions">The decisions behind the design</h2>
+<p><strong>Conclusion:</strong> three choices shape every page and are settled; one, the render check on macOS and Windows, is still open.</p>
+
+<div class="box decided">
+<p><span class="tag decided">Decided</span> <strong>A local file, not a cloud document.</strong> The page opens offline, sits next to the material it explains, goes into the same commit, and any browser shows it.</p>
+</div>
+
+<div class="box decided">
+<p><span class="tag decided">Decided</span> <strong>Figures drawn by hand as SVG, not generated by a diagram engine such as Mermaid.</strong> Writing the coordinates by hand keeps control of where every label goes, and the result is plain SVG, which any browser shows without a library.</p>
+</div>
+
+<div class="box decided">
+<p><span class="tag decided">Decided</span> <strong>Light by default, with a switch.</strong> Every page opens light; a Light · Dark · Auto switch at the top right changes it, and Auto follows the system setting. The switch is plain CSS, so it works with JavaScript turned off.</p>
+</div>
+
+<div class="box open">
+<p><span class="tag open">Open</span> <strong>The render check on macOS and Windows.</strong> The script looks for Chrome, Chromium and Edge in their usual install folders on both systems, but this version has only been tested on Linux. If it finds no browser, give it the path with <code>--browser</code>.</p>
+</div>
+
+<h2 id="variants">All the decisions at a glance</h2>
+<table>
+<thead><tr><th>Decision</th><th>Where it acts</th><th>What it changes</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>A local file, not a cloud document</td><td>Start the page</td><td>The page opens offline and is committed with the material</td><td><span class="tag decided">Decided</span></td></tr>
+<tr><td>Figures drawn by hand as SVG</td><td>Write and draw</td><td>Full control of layout; no library to load</td><td><span class="tag decided">Decided</span></td></tr>
+<tr><td>Light by default, with a switch</td><td>Start the page (the template)</td><td>The reader picks the theme; nothing depends on JavaScript</td><td><span class="tag decided">Decided</span></td></tr>
+<tr><td>Render check on macOS and Windows</td><td>Render the page</td><td>Whether the check finds a browser by itself</td><td><span class="tag open">Open</span></td></tr>
+</tbody>
+</table>
+
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+<dt>Coined label</dt><dd>A short name made up for a part, an option or a version ("route B"), which the reader has to learn; the pages use them only where a descriptive phrase would not do.</dd>
+<dt>Finding</dt><dd>The sentence a figure proves, written as its title.</dd>
+<dt>Headless browser</dt><dd>A browser running without a window, driven by a program, here to take a screenshot of the page.</dd>
+<dt>Plugin</dt><dd>A package of skills and other pieces that Claude Code installs as one unit.</dd>
+<dt>Render check</dt><dd>The script <code>render_check.py</code>: it renders the page in a headless browser and cuts the screenshot into parts for Claude to read.</dd>
+<dt>Self-contained page</dt><dd>An HTML file that carries its styles and figures inside it, so it opens offline and travels as one file.</dd>
+<dt>Skill</dt><dd>A folder with a <code>SKILL.md</code> file of instructions and the files they use, loaded by Claude Code when a request matches its description.</dd>
+</dl>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "explain-in-html",
+  "description": "Explanations as self-contained local HTML pages with hand-drawn SVG figures.",
+  "owner": {
+    "name": "Alejandro Vidal"
+  },
+  "plugins": [
+    {
+      "name": "explain-in-html",
+      "source": "./plugins/explain-in-html",
+      "description": "Writes a substantial explanation as a self-contained local HTML page with figures, read top-down, and draws figures with shared light and dark styles and a rendered check."
+    }
+  ]
+}

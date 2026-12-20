@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC, explained</title>
+<style>
+/* figures.css */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+main { max-width: 880px; margin: 0 auto; padding: 36px 22px 90px; }
+h1 { font-size: 31px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 23px; line-height: 1.3; margin: 56px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 32px 0 6px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: var(--prop); }
+.lead { font-size: 18px; color: var(--soft); }
+.meta { color: var(--muted); font-size: 14px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--lane); padding: 1px 5px; border-radius: 4px; }
+dfn { font-style: normal; font-weight: 650; }
+.box { border-left: 4px solid var(--line); background: var(--surface); padding: 10px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.box.decided { border-color: var(--ok); } .box.open { border-color: var(--open); }
+.box.prop { border-color: var(--prop); } .box.no { border-color: var(--no); } .box.note { border-color: var(--muted); }
+.box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+       padding: 0 8px; border-radius: 99px; border: 1px solid currentColor; margin-right: 6px; line-height: 1.7; }
+.tag.decided { color: var(--ok); } .tag.open { color: var(--open); } .tag.prop { color: var(--prop); } .tag.no { color: var(--no); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 12px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--soft); font-weight: 650; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 24px 0; }
+nav.toc ol { margin: 6px 0; }
+.glossary dt { font-weight: 650; margin-top: 10px; }
+.glossary dd { margin: 2px 0 0 0; color: var(--soft); }
+/* The theme switch, top right: Light (default), Dark, Auto. figures.css reads which one is checked. */
+.theme-switch { position: fixed; top: 12px; right: 12px; z-index: 10; display: flex; gap: 2px; padding: 3px;
+                background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: 12.5px; }
+.theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.theme-switch label { padding: 2px 10px; border-radius: 99px; color: var(--soft); cursor: pointer; user-select: none; }
+.theme-switch input:checked + label { background: var(--fg); color: var(--bg); }
+.theme-switch input:focus-visible + label { outline: 2px solid var(--prop); outline-offset: 1px; }
+/* In a narrow pane there is no margin to float in, so the switch stays at the top and scrolls away. */
+@media (max-width: 1000px) { .theme-switch { position: absolute; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="ahp"/>
+    </marker>
+  </defs>
+</svg>
+<div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+  <input type="radio" name="theme" id="theme-light" checked><label for="theme-light">Light</label>
+  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
+  <input type="radio" name="theme" id="theme-auto"><label for="theme-auto">Auto</label>
+</div>
+<main>
+
+<!-- Template of the explain-in-html skill. new_page.py copies it and inlines figures.css at the marker above.
+     Fill it, translate its fixed labels if the page is not in English, drop the optional sections the topic
+     does not need, then run the figures skill's render_check.py on the page. -->
+
+<h1>TOPIC, explained</h1>
+<p class="lead">What it is, why it matters, and what each open choice would change. Written for READER.</p>
+<p class="meta">As of DATE. Numbers come from SOURCE unless a figure says otherwise.</p>
+
+<div class="box note">
+<p><strong>How to read this page.</strong> Each section starts with its conclusion. A word in <dfn>bold</dfn> is a term, explained where it first appears and in the glossary. Boxes: <span class="tag decided">Decided</span> <span class="tag open">Open</span> <span class="tag prop">Proposal</span> <span class="tag no">Withdrawn</span></p>
+</div>
+
+<nav class="toc">
+<strong>Contents</strong>
+<ul>
+<li><a href="#one-minute">TOPIC in one minute</a></li>
+<li><a href="#words">The words you need</a></li>
+<li><a href="#fit">How it fits together</a></li>
+<li><a href="#variants">All the variants at a glance</a></li>
+<li><a href="#next">What happens next</a></li>
+<li><a href="#glossary">Glossary</a></li>
+</ul>
+</nav>
+
+<h2 id="one-minute">TOPIC in one minute</h2>
+<ol>
+<li><strong>First idea.</strong> One sentence.</li>
+<li><strong>Second idea.</strong> One sentence.</li>
+<li><strong>Third idea.</strong> One sentence.</li>
+</ol>
+
+<h2 id="words">The words you need</h2>
+<p>A <dfn>term</dfn> is explained in one sentence here, the first time it appears.</p>
+
+<h2 id="fit">How it fits together</h2>
+<p><strong>Conclusion:</strong> the one sentence this section proves.</p>
+
+<figure>
+<div class="ftitle">The figure's finding, stated as a sentence</div>
+<svg viewBox="0 0 760 120" role="img" aria-label="Example: two boxes and an arrow">
+  <rect class="node" x="10" y="30" width="200" height="62" rx="8"/>
+  <text class="ts" x="110" y="58" text-anchor="middle">A box</text><text class="tm" x="110" y="75" text-anchor="middle">what it does</text>
+  <path class="arrow" d="M210,61 L276,61"/>
+  <rect class="node-new" x="280" y="30" width="200" height="62" rx="8"/>
+  <text class="ts" x="380" y="58" text-anchor="middle">A new box</text><text class="tm c-purple" x="380" y="75" text-anchor="middle">new in this change</text>
+  <rect class="node-dash" x="550" y="30" width="200" height="62" rx="8"/>
+  <text class="tm" x="650" y="65" text-anchor="middle">optional / proposed</text>
+</svg>
+<figcaption>Source, assumptions, and whether the figure is schematic.</figcaption>
+</figure>
+
+<div class="box open">
+<p><span class="tag open">Open</span> <strong>The question, in words</strong> (CODE). What it would change, and the recommendation.</p>
+</div>
+
+<!-- Optional: only when the topic has choices. Without it, drop the status tags from "How to read this page". -->
+<h2 id="variants">All the variants at a glance</h2>
+<table>
+<thead><tr><th>Variant</th><th>Where it acts</th><th>What it changes</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Variant (CODE)</td><td>Step</td><td>Effect</td><td><span class="tag open">Open</span></td></tr>
+</tbody>
+</table>
+
+<!-- Optional: only when the topic has a future (a plan, a migration). -->
+<h2 id="next">What happens next</h2>
+<p>A roadmap figure.</p>
+
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+<dt>Term</dt><dd>One sentence.</dd>
+</dl>
+
+</main>
+</body>
+</html>
