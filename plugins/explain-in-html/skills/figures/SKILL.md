@@ -7,6 +7,8 @@ description: Draw figures (architecture diagrams, sequence diagrams, step flows,
 
 How figures are made, wherever they appear. The explanation pages of the explain-in-html skill use it for every figure; anything else that needs a figure (a README, a notebook, teaching material, slides) uses it too. The user's instructions and the project's own (`CLAUDE.md`, `AGENTS.md`) take precedence where they differ, for example about where files may be written.
 
+Before drawing, read `~/.claude/skill-notes/figures.md` if it exists: the user's own adjustments to this skill, which take precedence over it. A new preference of the user goes there, not in this skill. If that file does not exist and the user states a preference about figures, offer to create it with that preference.
+
 ## Offline and local
 
 - **Every file lives in the repo being worked on**, next to what it illustrates: not in a cloud document or a claude.ai artifact unless the user asks for one, and never only in `/tmp`.

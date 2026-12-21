@@ -23,11 +23,17 @@ Requirements, for the check that renders each page before handing it over:
 - Python 3.10 or later, with the package Pillow (`pip install pillow`);
 - Chrome, Chromium or Edge. The check finds them on `PATH` and in their usual install folders on macOS and Windows; otherwise it takes the path with `--browser`.
 
+Optional: create `~/.claude/skill-notes/explain-in-html.md` with what is yours alone, such as terms your pages need not explain, or a page of yours to take as the model. See [Your own adjustments](#your-own-adjustments).
+
 ## Use
 
 Ask for an explanation of something substantial, such as "explain this plan in an HTML page" or "help me understand how this architecture fits together", or call it directly with `/explain-in-html:explain-in-html`. Claude writes `<topic>_explained.html` next to the material it explains, checks it rendered, and tells you how to open it.
 
 The page is written in the language of your request. Your own instructions and the project's (`CLAUDE.md`, `AGENTS.md`) take precedence over the skills' defaults, for example about where files go or which terms need no explanation.
+
+## Your own adjustments
+
+Each skill reads a notes file of your own when it runs, if it exists: `~/.claude/skill-notes/explain-in-html.md` and `~/.claude/skill-notes/figures.md`. Write there what is yours alone, such as terms your pages need not explain, or a page of yours to take as the model. The files live outside the plugin, so an update never touches them, and they are read only when the skill runs. When Claude learns a new preference of yours for these skills, it records it there too, and offers to create the file if it does not exist yet.
 
 ## Layout
 

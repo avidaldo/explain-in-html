@@ -11,6 +11,8 @@ The figures follow the **figures** skill that comes with this one (listed as `ex
 
 The user's instructions and the project's own (its `CLAUDE.md`, `AGENTS.md`) take precedence where they say something different, for example about where files may be written or which terms need no explanation.
 
+Before writing, read `~/.claude/skill-notes/explain-in-html.md` if it exists: the user's own adjustments to this skill, which take precedence over it. A new preference of the user goes there, not in this skill. If that file does not exist and the user states a preference about pages, offer to create it with that preference.
+
 [example.html](example.html) is a page made with this skill; it explains the two skills. Open it only when unsure of the tone or the density of figures: it is long.
 
 ## When to use it
