@@ -26,7 +26,7 @@ Before writing, read `~/.claude/skill-notes/explain-in-html.md` if it exists: th
   python3 "${CLAUDE_SKILL_DIR}/new_page.py" <dir>/<topic>_explained.html
   ```
 
-- **Light by default, with a theme switch.** The template carries a Light · Dark · Auto switch at the top right; keep it, with Light checked. Auto follows the viewer's system setting (`prefers-color-scheme`). The switch is three radio buttons that `figures.css` reads with `:has()`, so it needs no JavaScript. A page cannot follow an editor's theme: VS Code, for one, gives its colours to the panels that extensions build, not to a page shown in a preview tab or a browser.
+- **Auto by default, with a theme switch.** The template carries a Light · Dark · Auto switch at the top right; keep it, with Auto checked. Auto follows the viewer's system setting (`prefers-color-scheme`); Light and Dark force a theme. The switch is three radio buttons that `figures.css` reads with `:has()`, so it needs no JavaScript. A page cannot follow an editor's theme: VS Code, for one, gives its colours to the panels that extensions build, not to a page shown in a preview tab or a browser.
 - **Write in the language of the request**, unless the user asks for another. Set `<html lang>` to it and translate the template's fixed labels: the theme switch and its `aria-label`, "How to read this page", "Contents", the status tags and "Glossary".
 
 ## The reader
