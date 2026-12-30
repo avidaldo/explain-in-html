@@ -139,7 +139,8 @@ li { margin: 4px 0; }
 a { color: var(--prop); }
 .lead { font-size: 18px; color: var(--soft); }
 .meta { color: var(--muted); font-size: 14px; }
-code { font-family: var(--mono); font-size: .86em; background: var(--lane); padding: 1px 5px; border-radius: 4px; }
+/* color: a viewer's own styles may set one for code (VS Code's web views do), and it need not suit this page's theme. */
+code { font-family: var(--mono); font-size: .86em; color: inherit; background: var(--lane); padding: 1px 5px; border-radius: 4px; }
 dfn { font-style: normal; font-weight: 650; }
 .box { border-left: 4px solid var(--line); background: var(--surface); padding: 10px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
 .box.decided { border-color: var(--ok); } .box.open { border-color: var(--open); }
