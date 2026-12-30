@@ -101,12 +101,13 @@ Never hand over a figure you have not seen rendered.
 python3 "${CLAUDE_SKILL_DIR}/render_check.py" <page.html or figure.svg>
 ```
 
-It renders the file with headless Chrome, Chromium or Edge, cuts it into parts, and prints the folder they are in. It needs the Python package Pillow; if Pillow or the browser is missing, its message says how to fix it.
+It renders the file with headless Chrome, Chromium or Edge, in the dark theme and in the light one, cuts each screenshot into parts (`dark_part00.png`, `light_part00.png`…), and prints the folder they are in. `--theme dark` or `--theme light` renders only one. It needs the Python package Pillow; if Pillow or the browser is missing, its message says how to fix it.
 
-1. Read every part.
-2. Fix any overlapping label, clipped text or truncated legend line.
-3. Render again and look at the figures you changed.
-4. Read the figure as a newcomer would: for each box drawn once, each box drawn inside another and each line between rows, say what it claims, and check that the finding in the title agrees. A single model box drawn across three calls says the model lasts and keeps state, which contradicts a title such as "The model remembers nothing".
+1. **Dark first:** read every dark part, and look for overlapping labels, clipped text, truncated legend lines and text too faint for its background.
+2. **Then light:** read the light parts that hold a figure or a coloured box. The layout is the same in both themes, so look only at the colours: a label that reads well on a dark box can be faint on its light version.
+3. Fix what you found.
+4. Render again and look at the figures you changed, in both themes.
+5. Read the figure as a newcomer would: for each box drawn once, each box drawn inside another and each line between rows, say what it claims, and check that the finding in the title agrees. A single model box drawn across three calls says the model lasts and keeps state, which contradicts a title such as "The model remembers nothing".
 
 ## Worked example
 

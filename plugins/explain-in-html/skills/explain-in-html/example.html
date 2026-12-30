@@ -9,8 +9,8 @@
    Paste it whole into the page's style element, or into a CDATA section inside a standalone .svg.
    Never write a colour inline in a figure, so both themes work.
    Theme: light, or dark when the viewer's system asks for it (prefers-color-scheme). A page with the
-   explain-in-html theme switch (radio buttons #theme-light, #theme-dark, #theme-auto) overrides that:
-   Light and Dark force a theme, Auto leaves it to the system. Each palette is written twice because a
+   explain-in-html theme switch (radio buttons #theme-auto, #theme-dark, #theme-light) overrides that:
+   Auto leaves it to the system, Dark and Light force a theme. Each palette is written twice because a
    media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
 :root {
   color-scheme: light;
@@ -149,7 +149,7 @@ nav.toc { background: var(--surface); border: 1px solid var(--line); border-radi
 nav.toc ol { margin: 6px 0; }
 .glossary dt { font-weight: 650; margin-top: 10px; }
 .glossary dd { margin: 2px 0 0 0; color: var(--soft); }
-/* The theme switch, top right: Light, Dark, Auto (default). figures.css reads which one is checked. */
+/* The theme switch, top right: Auto (default), Dark, Light. figures.css reads which one is checked. */
 .theme-switch { position: fixed; top: 12px; right: 12px; z-index: 10; display: flex; gap: 2px; padding: 3px;
                 background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: 12.5px; }
 .theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -169,9 +169,9 @@ nav.toc ol { margin: 6px 0; }
   </defs>
 </svg>
 <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
-  <input type="radio" name="theme" id="theme-light"><label for="theme-light">Light</label>
-  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
   <input type="radio" name="theme" id="theme-auto" checked><label for="theme-auto">Auto</label>
+  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
+  <input type="radio" name="theme" id="theme-light"><label for="theme-light">Light</label>
 </div>
 <main>
 
@@ -209,7 +209,7 @@ nav.toc ol { margin: 6px 0; }
 <p>A <dfn>plugin</dfn> is a package of skills, and of other pieces such as commands, that Claude Code installs as one unit. This plugin holds the two skills, which must stay side by side because one uses the other's files.</p>
 <p>A <dfn>self-contained page</dfn> carries its styles and figures inside the HTML file. It opens offline, and it travels as a single file, by email or in a commit.</p>
 <p>A figure's <dfn>finding</dfn> is the sentence it proves, written as its title. "The page skill writes the page; the figures skill styles and checks it" is a finding; "Architecture" is only a topic.</p>
-<p>The <dfn>render check</dfn> is a script, <code>render_check.py</code>, that opens the page in a <dfn>headless browser</dfn> (Chrome, Chromium or Edge running without a window, driven by the script) and cuts the screenshot into parts that Claude reads as images.</p>
+<p>The <dfn>render check</dfn> is a script, <code>render_check.py</code>, that opens the page in a <dfn>headless browser</dfn> (Chrome, Chromium or Edge running without a window, driven by the script), takes a screenshot in the dark theme and another in the light one, and cuts them into parts that Claude reads as images.</p>
 
 <h2 id="fit">How the parts fit</h2>
 <p><strong>Conclusion:</strong> the page skill owns the page; the figures skill owns everything about figures, including the styles every page carries and the check every page passes.</p>
@@ -241,10 +241,10 @@ nav.toc ol { margin: 6px 0; }
   <text class="tm" x="462" y="130">which figure fits, and how to draw it</text>
   <rect class="node" x="448" y="154" width="272" height="50" rx="6"/>
   <text class="t mono" x="462" y="175">figures.css</text>
-  <text class="tm" x="462" y="192">colours and shapes, light and dark</text>
+  <text class="tm" x="462" y="192">colours and shapes, dark and light</text>
   <rect class="node" x="448" y="216" width="272" height="50" rx="6"/>
   <text class="t mono" x="462" y="237">render_check.py</text>
-  <text class="tm" x="462" y="254">renders the page, cuts it into parts</text>
+  <text class="tm" x="462" y="254">renders the page in both themes</text>
 
   <path class="arrow" d="M312,117 H446"/>
   <text class="tm" x="358" y="110">loads</text>
@@ -267,7 +267,7 @@ nav.toc ol { margin: 6px 0; }
 <li><strong><code>template.html</code></strong> is the skeleton of every page: the theme switch, the "How to read this page" box, the contents, and a placeholder for each section.</li>
 <li><strong><code>new_page.py</code></strong> copies the template to a new file and puts <code>figures.css</code> inside it, so the page needs no other file to show its figures.</li>
 <li><strong>The figures skill's <code>SKILL.md</code></strong> sets which figure fits which content, the standard notation each one follows (a flowchart for a procedure, a sequence diagram for an exchange), and drawing rules such as right-angle connectors and at most about nine boxes per figure.</li>
-<li><strong><code>figures.css</code></strong> holds every colour and shape a figure may use, in a light and a dark version. A figure uses its classes and never a colour of its own, so it follows the theme switch.</li>
+<li><strong><code>figures.css</code></strong> holds every colour and shape a figure may use, in a dark and a light version. A figure uses its classes and never a colour of its own, so it follows the theme switch.</li>
 <li><strong><code>render_check.py</code></strong> is the render check.</li>
 <li><strong>The page</strong> is the only file the plugin writes in your project, named after its topic and saved next to the material it explains.</li>
 </ol>
@@ -324,7 +324,7 @@ nav.toc ol { margin: 6px 0; }
 </figure>
 
 <p>Three things count as something to fix: a label that overlaps a line or another label, text clipped at the edge of a box, and a figure that claims something its title denies. The third is the subtle one. A single box drawn across three moments says the thing lasts and keeps state, so it contradicts a title such as "The model remembers nothing".</p>
-<p>A worked example with the script's default settings: the browser window is 960 pixels wide, and the screenshot is cut into parts 1,100 pixels tall. A page about 4,500 pixels tall becomes five images for Claude to read: four full parts and a short last one.</p>
+<p>A worked example with the script's default settings: the browser window is 960 pixels wide, and each screenshot is cut into parts 1,100 pixels tall. A page about 4,500 pixels tall becomes five images per theme: four full parts and a short last one. Claude reads the five dark ones, and then the light ones that hold a figure or a coloured box, because the two themes share the layout and differ only in colour.</p>
 
 <h2 id="writing">What the writing rules ask</h2>
 <p><strong>Conclusion:</strong> the writing rules serve a reader who cannot ask questions, so conclusions come first and no word is left for the reader to guess.</p>
@@ -347,7 +347,7 @@ nav.toc ol { margin: 6px 0; }
 </div>
 
 <div class="box decided">
-<p><span class="tag decided">Decided</span> <strong>The system's theme by default, with a switch.</strong> Every page opens in Auto, which follows the system setting; the Light · Dark · Auto switch at the top right can force Light or Dark instead. The switch is plain CSS, so it works with JavaScript turned off.</p>
+<p><span class="tag decided">Decided</span> <strong>The system's theme by default, with a switch.</strong> Every page opens in Auto, which follows the system setting; the Auto · Dark · Light switch at the top right can force Dark or Light instead. The switch is plain CSS, so it works with JavaScript turned off.</p>
 </div>
 
 <div class="box open">
@@ -371,7 +371,7 @@ nav.toc ol { margin: 6px 0; }
 <dt>Finding</dt><dd>The sentence a figure proves, written as its title.</dd>
 <dt>Headless browser</dt><dd>A browser running without a window, driven by a program, here to take a screenshot of the page.</dd>
 <dt>Plugin</dt><dd>A package of skills and other pieces that Claude Code installs as one unit.</dd>
-<dt>Render check</dt><dd>The script <code>render_check.py</code>: it renders the page in a headless browser and cuts the screenshot into parts for Claude to read.</dd>
+<dt>Render check</dt><dd>The script <code>render_check.py</code>: it renders the page in a headless browser, in dark and in light, and cuts the screenshots into parts for Claude to read.</dd>
 <dt>Self-contained page</dt><dd>An HTML file that carries its styles and figures inside it, so it opens offline and travels as one file.</dd>
 <dt>Skill</dt><dd>A folder with a <code>SKILL.md</code> file of instructions and the files they use, loaded by Claude Code when a request matches its description.</dd>
 </dl>

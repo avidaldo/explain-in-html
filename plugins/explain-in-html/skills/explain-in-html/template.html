@@ -35,7 +35,7 @@ nav.toc { background: var(--surface); border: 1px solid var(--line); border-radi
 nav.toc ol { margin: 6px 0; }
 .glossary dt { font-weight: 650; margin-top: 10px; }
 .glossary dd { margin: 2px 0 0 0; color: var(--soft); }
-/* The theme switch, top right: Light, Dark, Auto (default). figures.css reads which one is checked. */
+/* The theme switch, top right: Auto (default), Dark, Light. figures.css reads which one is checked. */
 .theme-switch { position: fixed; top: 12px; right: 12px; z-index: 10; display: flex; gap: 2px; padding: 3px;
                 background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font-size: 12.5px; }
 .theme-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -55,9 +55,9 @@ nav.toc ol { margin: 6px 0; }
   </defs>
 </svg>
 <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
-  <input type="radio" name="theme" id="theme-light"><label for="theme-light">Light</label>
-  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
   <input type="radio" name="theme" id="theme-auto" checked><label for="theme-auto">Auto</label>
+  <input type="radio" name="theme" id="theme-dark"><label for="theme-dark">Dark</label>
+  <input type="radio" name="theme" id="theme-light"><label for="theme-light">Light</label>
 </div>
 <main>
 

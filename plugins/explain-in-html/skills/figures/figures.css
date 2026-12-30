@@ -2,8 +2,8 @@
    Paste it whole into the page's style element, or into a CDATA section inside a standalone .svg.
    Never write a colour inline in a figure, so both themes work.
    Theme: light, or dark when the viewer's system asks for it (prefers-color-scheme). A page with the
-   explain-in-html theme switch (radio buttons #theme-light, #theme-dark, #theme-auto) overrides that:
-   Light and Dark force a theme, Auto leaves it to the system. Each palette is written twice because a
+   explain-in-html theme switch (radio buttons #theme-auto, #theme-dark, #theme-light) overrides that:
+   Auto leaves it to the system, Dark and Light force a theme. Each palette is written twice because a
    media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
 :root {
   color-scheme: light;

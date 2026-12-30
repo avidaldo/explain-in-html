@@ -3,7 +3,7 @@
 A Claude Code plugin with two skills that turn a substantial explanation into a self-contained local HTML page with figures, read top-down, the way an expert onboards a newcomer: the conclusion first, every term explained where it appears, and a hand-drawn figure wherever the content has a shape.
 
 - **explain-in-html** writes the page: who it is for, its structure (the topic in one minute, the words you need, how the parts fit, the details, decisions and what comes next, a glossary), and how it is written.
-- **figures** draws the figures: which kind of figure fits the content, the standard notation it follows (C4-style architecture, UML sequence and state diagrams, flowcharts), shared light and dark styles, and a check that renders the page and looks for overlapping labels. It also works on its own, for figures in a README, a notebook or slides.
+- **figures** draws the figures: which kind of figure fits the content, the standard notation it follows (C4-style architecture, UML sequence and state diagrams, flowcharts), shared light and dark styles, and a check that renders the page in dark and in light and looks for overlapping labels. It also works on its own, for figures in a README, a notebook or slides.
 
 [An example page](plugins/explain-in-html/skills/explain-in-html/example.html), made with the plugin, explains how the two skills work together. GitHub shows its source: download it and open it in a browser.
 
