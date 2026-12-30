@@ -92,8 +92,9 @@ svg text { font-family: var(--sans); }
 .node-open { fill: var(--surface); stroke: var(--open); stroke-width: 1.6; }
 .node-prop { fill: var(--surface); stroke: var(--prop); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .node-no { fill: var(--surface); stroke: var(--no); stroke-width: 1.3; stroke-dasharray: 3 3; }
-.card { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
-.lanebg { fill: var(--lane); }
+/* Boxes around other boxes: their fill is close to the figure's background, so the border marks their edge. */
+.card { fill: var(--surface); stroke: var(--grey); stroke-width: 1; }
+.lanebg { fill: var(--lane); stroke: var(--grey); stroke-width: 1; }
 .arrow { fill: none; stroke: var(--soft); stroke-width: 1.4; marker-end: url(#ah); }
 .arrow-back { fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-dasharray: 5 3; marker-end: url(#ah); }
 /* Dotted: an event, a notice nobody waits for (a stored value changes, a stream emits). */

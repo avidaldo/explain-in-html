@@ -42,8 +42,8 @@ nav.toc ol { margin: 6px 0; }
 .theme-switch label { padding: 2px 10px; border-radius: 99px; color: var(--soft); cursor: pointer; user-select: none; }
 .theme-switch input:checked + label { background: var(--fg); color: var(--bg); }
 .theme-switch input:focus-visible + label { outline: 2px solid var(--prop); outline-offset: 1px; }
-/* In a narrow pane there is no margin to float in, so the switch stays at the top and scrolls away. */
-@media (max-width: 1000px) { .theme-switch { position: absolute; } }
+/* Below this width the margin is too narrow for the switch: it stays at the top, above the title, and scrolls away. */
+@media (max-width: 1340px) { .theme-switch { position: absolute; } main { padding-top: 58px; } }
 </style>
 </head>
 <body>
