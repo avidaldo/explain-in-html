@@ -7,7 +7,7 @@
    media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
 :root {
   color-scheme: light;
-  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #5a6472;
   --line: #d8dde3; --lane: #eef1f4;
   /* Six hues, each with a tint (-t) for box fills. Pick by meaning within the page, then keep it. */
   --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
@@ -30,7 +30,7 @@
 /* The theme switch's choices. The id inside :has() outranks the plain :root above, in any order. */
 :root:has(#theme-light:checked) {
   color-scheme: light;
-  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #5a6472;
   --line: #d8dde3; --lane: #eef1f4;
   --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
   --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
@@ -61,9 +61,9 @@ svg text { font-family: var(--sans); }
 .mono { font-family: var(--mono); }
 
 /* Colour in a hue (blue, orange, pink, teal, purple, grey): .c-blue colours text, .blue fills a mark,
-   .blue-t is a tinted box with a border, .l-blue is a line. */
+   .blue-t is a tinted box with a border, .l-blue is a line. Grey text takes --muted: --grey is too faint to read. */
 .c-blue { fill: var(--blue); } .c-orange { fill: var(--orange); } .c-pink { fill: var(--pink); }
-.c-teal { fill: var(--teal); } .c-purple { fill: var(--purple); } .c-grey { fill: var(--grey); }
+.c-teal { fill: var(--teal); } .c-purple { fill: var(--purple); } .c-grey { fill: var(--muted); }
 .c-ok { fill: var(--ok); } .c-open { fill: var(--open); } .c-prop { fill: var(--prop); } .c-no { fill: var(--no); }
 .blue { fill: var(--blue); } .orange { fill: var(--orange); } .pink { fill: var(--pink); }
 .teal { fill: var(--teal); } .purple { fill: var(--purple); } .grey { fill: var(--grey); }
